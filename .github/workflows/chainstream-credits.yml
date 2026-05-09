@@ -2,12 +2,16 @@
 # Daily ChainStream credits monitor. Fails the job (and notifies repo
 # admins via GitHub's normal workflow-failure email) when credits drop
 # below CREDITS_MIN_THRESHOLD.
+#
+# NOTE: schedule trigger temporarily removed because the
+# CHAINSTREAM_API_KEY repo secret is not yet configured. The cron was
+# failing daily with "secret is not configured" since 2026-05-03.
+# Restore the schedule block and `gh secret set CHAINSTREAM_API_KEY` when
+# you want daily monitoring back. Manual runs via workflow_dispatch still
+# work for ad-hoc smoke tests after the secret is set.
 name: chainstream-credits
 
 on:
-  schedule:
-    # 09:00 UTC daily.
-    - cron: "0 9 * * *"
   workflow_dispatch:
 
 jobs:
